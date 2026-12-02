@@ -324,12 +324,12 @@ button, input { font-family: inherit; }
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  /* transition: transform 0.2s, box-shadow 0.2s; */
 }
-/* .course-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 54, 60, 0.06); } */
 
-/* توحيد التنسيق العلوي والسفلي لبطاقات الدورات والمشروع */
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-top { display: flex;
+   align-items: center; 
+   justify-content: 
+   space-between; gap: 8px; }
 
 .card-footer {
    display: flex; 
