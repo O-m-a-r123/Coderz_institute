@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title> Student Dashboard</title>
+</head>
+
+<body>
+  <div class="full-page"> <!--الdiv الرئيسية لكامل الصفحة-->
+
+    <header class="header"> <!--هيدر او navbar-->
+      <div class="logo-container">
+        <a href="" class="logo">أكاديمية الويب</a>
+        <span class="logo-subtitle">لوحة الطالب</span>
+      </div>
+      <form class="search-form" role="search"><!--search form-->
+        <input type="search" class="search-input" placeholder="ابحث عن درس أو دورة" />
+      </form>
+
+      <div class="student"><!--student info-->
+        <div class="student-info">
+          <span class="student-name">سارة أحمد</span>
+          <span class="student-track">مسار تطوير الويب</span>
+        </div>
+        <div>
+          <span class="student-avatar">س</span>
+        </div>
+      </div>
+    </header> <!--نهاية  ال header-->
+    <!----------------------------------------------------------------------------------------------------------------------->
+    <div class="dashboard-layout">
+      <div class="sidebar"><!--sidebar 1/ العامود الجانبي الاول-->
+        <nav class="panel side-nav">
+          <h2 class="side-heading">القائمة</h2>
+          <ul class="nav-list">
+            <li><a href="#overview" class="nav-link is-active">نظرة عامة</a></li>
+            <li><a href="#stats" class="nav-link">احصائياتي</a></li>
+            <li><a href="#courses" class="nav-link">دوراتي <span class="nav-badge">5</span></a></li>
+            <li><a href="#deadlines" class="nav-link">المواعيد <span class="nav-badge">3</span></a></li>
+          </ul>
+        </nav>
+        <!------------------------------------------------------------------------------------------------------->
+        <div id="deadlines" class="panel deadlines-panel"> <!--sidebar 2/ العامود الجانبي الثاني-->
+          <h2 class="side-heading">المواعيد القادمة</h2>
+          <ul class="deadlines-list">
+            <li class="deadline-item">
+              <div class="deadline-date-box">
+                <strong>15</strong>
+                <span>ديسمبر</span>
+              </div>
+              <div>
+                <h3 class="deadline-title">تسليم تطبيق Grid</h3>
+                <p class="deadline-time">الأحد, 11:59 مساءً</p>
+              </div>
+            </li>
+            <li class="deadline-item">
+              <div class="deadline-date-box">
+                <strong>15</strong>
+                <span>ديسمبر</span>
+              </div>
+              <div>
+                <h3 class="deadline-title">اختبار Flexbox القصير</h3>
+                <p class="deadline-time">الثلاثاء، 6:00 مساءً</p>
+              </div>
+            </li>
+            <li class="deadline-item">
+              <div class="deadline-date-box">
+                <strong>17</strong>
+                <span>ديسمبر</span>
+              </div>
+              <div>
+                <h3 class="deadline-title">مراجعة المشروع مع المدرّب</h3>
+                <p class="deadline-time">الخميس، 5:30 مساءً</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!------------------------------------------------------------------------------------------------------------------->
+      <div id="overview" class="main-content"><!--الblock الخاص بالصندوق الأخضر والأحصاءات  -->
+        <div class="resume-banner"><!--الصندوق الأخضر-->
+          <div>
+            <span class="resume-kicker">الأسبوع الثالث في مسار تطوير الويب</span>
+            <h1 class="resume-title">أهلاً سارة، تابعي من حيث توقفتِ</h1>
+            <p class="resume-description">أنهيتِ 60% من دورة Flexbox وتبقت 4 دروس قبل أن تبدئي مرحلة التنسيق في مشروعك
+            </p>
+          </div>
+          <a href="#course-flex" class="btn btn-primary">تابعي التعلم</a>
+        </div><!--نهاية الصندوق الأخضر-->
+        <!------------------------------------------------------------------------------------------------------------------>
+        <div id="stats" class="stats-grid"><!--بطاقات الاحصائيات-->
+          <div class="panel stat-card"><!--بطاقة دروس مكتملة-->
+            <h2 class="stat-label">دروس مكتملة</h2>
+            <p class="stat-value">24</p>
+            <p class="stat-meta">4 دروس هذا الأسبوع</p>
+          </div>
+          <div class="panel stat-card"><!--بطاقة ساعات التعلم-->
+            <h2 class="stat-label">ساعات التعلم</h2>
+            <p class="stat-value">18</p>
+            <p class="stat-meta">خلال هذا الشهر</p>
+          </div>
+          <div class="panel stat-card"><!-- بطاقة الايام-->
+            <h2 class="stat-label">أيام متتالية</h2>
+            <p class="stat-value">7</p>
+            <p class="stat-meta">أطول سلسلة لك</p>
+          </div>
+          <div class="panel stat-card"><!--بطاقة الاختبارات-->
+            <h2 class="stat-label">متوسط الاختبارات</h2>
+            <p class="stat-value">85%</p>
+            <p class="stat-meta">في آخر 3 اختبارات</p>
+          </div>
+        </div><!--نهاية بطاقات الاحصائيات-->
+        <!--------------------------------------------------------------------------------------->
+        <div id="courses"> <!--دوراتي-->
+          <header class="section-header">
+            <h2 class="section-title">دوراتي</h2>
+            <span class="section-count">5 دورات مسجّلة</span>
+          </header>
+
+          <div class="courses-grid">
+            <!-- 1. بطاقة المشروع البارزة (يمين - عمودين وصفين) -->
+            <div class="project-card">
+              <header class="card-top">
+                <span class="project-badge">مشروع</span>
+                <span class="project-stage">المرحلة 3 من 3</span>
+              </header>
+              <div>
+                <h3 class="project-title">مشروع الصفحة الشخصية</h3>
+                <p class="project-description">اجمعي ما تعلّمته في صفحة واحدة: شريط تنقّل، وبطاقات لأعمالك، ونموذج تواصل
+                  يعمل على كل الشاشات.</p>
+                <ol class="milestones-list">
+                  <li class="milestone-item is-done"><span class="milestone-indicator">✓</span><span>تخطيط أقسام الصفحة
+                      على الورق</span></li>
+                  <li class="milestone-item is-done"><span class="milestone-indicator">✓</span><span>بناء الهيكل
+                      باستخدام HTML</span></li>
+                  <li class="milestone-item is-current"><span class="milestone-indicator">3</span><span>التنسيق والتجاوب
+                      باستخدام Flexbox وGrid</span></li>
+                </ol>
+              </div>
+              <footer class="card-footer">
+                <div class="progress-track"><span class="progress-fill" style="--progress: 65%"></span></div>
+                <div class="project-footer-bottom">
+                  <div class="progress-meta"><span>مرحلتان من 3</span><span>٪65</span></div>
+                  <a href="#project-details" class="btn btn-light">متابعة المشروع</a>
+                </div>
+              </footer>
+            </div>
+
+            <!-- 2. دورة HTML (يسار - صف أول) -->
+            <div id="course-html" class="panel course-card">
+              <header class="card-top">
+                <span class="course-tag">HTML</span>
+                <span class="status-badge is-done">مكتملة</span>
+              </header>
+              <div>
+                <h3 class="course-title">بناء صفحات الويب</h3>
+                <p class="course-summary">العناوين والفقرات والروابط والصور والنماذج.</p>
+              </div>
+              <footer class="card-footer">
+                <div class="progress-track"><span class="progress-fill" style="--progress: 100%"></span></div>
+                <div class="progress-meta"><span>8 من 8 دروس</span><span>٪100</span></div>
+              </footer>
+            </div>
+
+            <!-- 3. دورة CSS (يسار - صف ثاني) -->
+            <div id="course-css" class="panel course-card">
+              <header class="card-top">
+                <span class="course-tag">CSS</span>
+                <span class="status-badge is-progress">قيد التعلّم</span>
+              </header>
+              <div>
+                <h3 class="course-title">تنسيق الصفحة</h3>
+                <p class="course-summary">الألوان والخطوط والمسافات ونموذج الصندوق.</p>
+              </div>
+              <footer class="card-footer">
+                <div class="progress-track"><span class="progress-fill" style="--progress: 80%"></span></div>
+                <div class="progress-meta"><span>8 من 10 دروس</span><span>٪80</span></div>
+              </footer>
+            </div>
+
+            <!-- 4. دورة Flexbox (يمين - صف ثالث) -->
+            <div id="course-flex" class="panel course-card">
+              <header class="card-top">
+                <span class="course-tag">Flex</span>
+                <span class="status-badge is-progress">قيد التعلّم</span>
+              </header>
+              <div>
+                <h3 class="course-title">ترتيب العناصر</h3>
+                <p class="course-summary">المحاذاة والتوزيع والالتفاف داخل صف أو عمود.</p>
+              </div>
+              <footer class="card-footer">
+                <div class="progress-track"><span class="progress-fill" style="--progress: 60%"></span></div>
+                <div class="progress-meta"><span>6 من 10 دروس</span><span>٪60</span></div>
+              </footer>
+            </div>
+
+            <!-- 5. دورة Grid (وسط - صف ثالث) -->
+            <div id="course-grid" class="panel course-card">
+              <header class="card-top">
+                <span class="course-tag">Grid</span>
+                <span class="status-badge is-new">بدأت حديثًا</span>
+              </header>
+              <div>
+                <h3 class="course-title">الصفوف والأعمدة</h3>
+                <p class="course-summary">شبكات البطاقات والمناطق المسماة والتجاوب.</p>
+              </div>
+              <footer class="card-footer">
+                <div class="progress-track"><span class="progress-fill" style="--progress: 30%"></span></div>
+                <div class="progress-meta"><span>3 من 10 دروس</span><span>٪30</span></div>
+              </footer>
+            </div>
+
+            <!-- 6. بطاقة إضافة دورة جديدة (يسار - صف ثالث) -->
+            <div class="add-course-card">
+              <button type="button" class="add-course-trigger">
+                <span class="add-icon" aria-hidden="true">+</span>
+                <strong class="add-course-title">أضيفي دورة جديدة</strong>
+                <span class="add-course-subtitle">دورتا Git وJavaScript بانتظارك.</span>
+              </button>
+            </div>
+          </div>
+        </div><!---------------------------------end fo courses--------------------------------->
+      </div> <!-------------------------------نهاية ال maine-content-->
+    </div> <!-------------------------------end of dashboard layout------------------------------->
+
+    <footer class="site-footer">
+      <p>بيانات تجريبية لأغراض التدريب</p>
+      <p>أكاديمية الويب - لوحة الطالب</p>
+    </footer>
+  </div>
+</body>
+</html>

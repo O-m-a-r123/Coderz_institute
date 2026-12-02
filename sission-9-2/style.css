@@ -1,0 +1,554 @@
+/* =========================================
+   1. المتغيرات والأساسيات
+   ========================================= */
+:root {
+  /* جمعنا الألوان والمتغيرات الأساسية بشكل مرتب بدون تكرار */
+  --bg-page: #f4f7f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff3f3;
+  --bg-banner: #e4f1ed;
+  --bg-dark: #14363c;
+
+  --brand-primary: #145452;
+  --brand-accent: #186a66;
+  --brand-soft: #dff0ec;
+
+  --text-main: #182b2e;
+  --text-muted: #66787b;
+  --text-light: #bfd3d6;
+
+  --border-color: #e2e8e8;
+  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(20, 54, 60, 0.03);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Tajawal, Cairo, Segoe UI, Tahoma, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+a { 
+  text-decoration: none;
+   color: inherit;
+   }
+
+ul, ol { list-style: none; }
+button, input { font-family: inherit; }
+
+/* كلاس مشترك لكل البطاقات البيضاء (القائمة، المواعيد، الإحصائيات، الدورات) عشان ما نكرر نفس التنسيق ٤ مرات! */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* =========================================
+   2. الهيدر والهيكل العام
+   ========================================= */
+.full-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo { display: block;
+   font-size: 20px; 
+   font-weight: 800; 
+   color: var(--brand-primary); 
+   line-height: 1.2; }
+
+.logo-subtitle { font-size: 13px; 
+  color: var(--text-muted); }
+
+.search-form { flex: 1; max-width: 400px; }
+.search-input {
+  width: 100%;
+  padding: 10px 19px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  font-size: 14px;
+  text-align: center;
+  transition: 0.2s;
+}
+.search-input:focus { outline: none; 
+  background: var(--bg-surface); 
+  border-color: 
+  var(--brand-primary); }
+
+.student { display: flex; align-items: center; gap: 12px; }
+.student-info { text-align: left; }
+.student-name { display: block; font-size: 15px; font-weight: 700; }
+.student-track { font-size: 12.5px; color: var(--text-muted); }
+.student-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: #fff;
+  font-weight: 700;
+  display: grid; /* place-items: center أختصر من flex لتوسيط حرف واحد */
+  place-items: center;
+}
+
+/* =========================================
+   3. شبكة الصفحة والعمود الجانبي
+   ========================================= */
+.dashboard-layout {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 32px 40px;
+  display: grid;
+  grid-template-columns: 270px 1fr; /* العمود الأول للقائمة (يمين) والثاني للمحتوى (يسار) تلقائياً */
+  gap: 28px;
+  align-items: start;
+  flex: 1;
+}
+
+.sidebar, .main-content { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 24px; }
+
+.side-nav, .deadlines-panel { padding: 20px; }
+
+.side-heading { 
+  font-size: 15px; 
+  font-weight: 700; 
+  color: var(--text-muted); 
+  margin-bottom: 14px; }
+.deadlines-panel .side-heading { color: var(--text-main); font-size: 17px; }
+
+.nav-list { display: flex; flex-direction: column; gap: 6px; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.nav-link:hover { background: var(--bg-subtle); }
+
+.nav-link.is-active { 
+  background: var(--brand-soft); 
+  color: var(--brand-primary); 
+  font-weight: 700; }
+
+.nav-badge {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+}
+
+.deadline-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.deadline-item:first-child { padding-top: 4px; }
+
+.deadline-item:last-child { 
+  border-bottom: none; 
+  padding-bottom: 4px; }
+
+.deadline-date-box {
+  width: 48px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: #f8e8d4;
+  color: #a56422;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1.15;
+}
+
+.deadline-date-box strong {
+   font-size: 17px; 
+   font-weight: 800; }
+
+.deadline-date-box span {
+   font-size: 12px; 
+   font-weight: 600; }
+
+.deadline-title {
+   font-size: 15px; 
+   font-weight: 700; 
+   margin-bottom: 2px; }
+
+.deadline-time { 
+  font-size: 13px;
+   color: var(--text-muted); }
+
+/* =========================================
+   4. بانر الترحيب والأزرار
+   ========================================= */
+.resume-banner {
+  background: var(--bg-banner);
+  border: 1px solid #cde3dd;
+  border-radius: var(--radius-lg);
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.resume-kicker {
+   display: inline-block; 
+   font-size: 13px; 
+   font-weight: 700; 
+   color: var(--brand-accent); 
+   margin-bottom: 6px; }
+
+.resume-title { 
+  font-size: 25px; 
+  font-weight: 800; 
+  margin-bottom: 6px; }
+
+.resume-description { font-size: 15px; color: var(--text-muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 25px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+/* .btn:hover { transform: translateY(-1px); } */
+
+.btn-primary { 
+  background: var(--brand-primary);
+   color: #fff; }
+
+.btn-primary:hover { background: var(--bg-dark); }
+
+.btn-light {
+   background: #fff; 
+   color: var(--bg-dark); }
+
+.btn-light:hover { background: var(--brand-soft); }
+
+/* =========================================
+   5. الإحصائيات والدورات والمشروع
+   ========================================= */
+.stats-grid {
+   display: grid; 
+   grid-template-columns: repeat(4, 1fr); 
+   gap: 18px; }
+
+.stat-card { 
+  padding: 20px 22px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 5px; }
+
+.stat-label {
+   font-size: 14px; 
+   font-weight: 600; 
+   color: var(--text-muted); }
+
+.stat-value { 
+  font-size: 30px; 
+  font-weight: 800; 
+  line-height: 1.2; }
+
+.stat-meta { 
+  font-size: 13px; 
+  font-weight: 600; 
+  color: var(--brand-accent); }
+
+.section-header { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  margin-bottom: 18px; }
+
+.section-title { 
+  font-size: 21px; 
+  font-weight: 800; }
+
+.section-count { 
+  font-size: 14px; 
+  color: var(--text-muted); 
+  font-weight: 600; }
+
+.courses-grid { 
+  display: grid; 
+  grid-template-columns: 
+  repeat(3, 1fr); gap: 19px; }
+
+.course-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  /* transition: transform 0.2s, box-shadow 0.2s; */
+}
+/* .course-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 54, 60, 0.06); } */
+
+/* توحيد التنسيق العلوي والسفلي لبطاقات الدورات والمشروع */
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.card-footer {
+   display: flex; 
+  flex-direction: column; 
+  gap: 10px; }
+
+.course-tag {
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.status-badge { 
+  font-size: 12px; 
+  font-weight: 700; 
+  padding: 4px 11px;
+   border-radius: var(--radius-pill); }
+
+.status-badge.is-done { 
+  background: #dff2ec; 
+  color: #156256; }
+
+.status-badge.is-progress {
+   background: #e7eef2; 
+   color: #355466; }
+
+.status-badge.is-new { 
+  background: #eef1f3; 
+  color: #56656e; }
+
+.course-title { 
+  font-size: 17px; 
+  font-weight: 800; 
+  margin-bottom: 6px; }
+
+.course-summary { 
+  font-size: 14px; 
+  color: var(--text-muted); 
+  line-height: 1.55; }
+
+.progress-track {
+   width: 100%;
+    height: 6px; 
+    background: var(--bg-subtle); 
+    border-radius: var(--radius-pill); 
+    overflow: hidden; }
+
+.progress-fill { 
+  display: block; 
+  height: 100%; 
+  width: var(--progress, 0%);
+   background: var(--brand-primary); 
+   border-radius: var(--radius-pill); }
+
+.progress-meta { 
+  display: flex; 
+  justify-content: space-between; 
+  font-size: 13px; 
+  font-weight: 600; 
+  color: var(--text-muted); }
+
+/* بطاقة المشروع البارزة */
+.project-card {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: var(--bg-dark);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.project-badge { 
+  background: rgba(255, 255, 255, 0.14); 
+  font-size: 13px; 
+  font-weight: 700; 
+  padding: 4px 12px; 
+  border-radius: var(--radius-sm); }
+
+.project-stage { 
+  background: rgba(255, 255, 255, 0.08); 
+  color: #e8f1f2; 
+  font-size: 12.5px; 
+  font-weight: 600;
+   padding: 4px 12px; 
+   border-radius: var(--radius-pill); }
+
+.project-title { 
+  font-size: 23px; 
+  font-weight: 800; 
+  margin-bottom: 8px; }
+
+.project-description { 
+  font-size: 15px; 
+  color: var(--text-light); 
+  margin-bottom: 22px; 
+  max-width: 52ch; }
+
+.milestones-list { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 14px; }
+
+.milestone-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  font-size: 15px; 
+  color: var(--text-light); }
+
+.milestone-item.is-done { color: #e6f2f3; }
+
+.milestone-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.16);
+}
+.milestone-item.is-done .milestone-indicator { 
+  background: #a9e5d7; 
+  color: var(--bg-dark); }
+
+.project-card .progress-track { background: rgba(255, 255, 255, 0.16); }
+
+.project-card .progress-fill { background: #fff; }
+
+.project-footer-bottom { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  gap: 16px; 
+  margin-top: 6px; }
+
+.project-footer-bottom .progress-meta { 
+  flex: 1; 
+  color: var(--text-light); }
+
+/* بطاقة إضافة دورة جديدة */
+.add-course-card {
+  border: 2px dashed #cbd6d7;
+  border-radius: var(--radius-lg);
+  transition: 0.2s;
+}
+.add-course-card:hover { 
+  border-color: var(--brand-primary); 
+  background: rgba(255, 255, 255, 0.6); }
+
+.add-course-trigger {
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  padding: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.add-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.add-course-title { 
+  font-size: 16px; 
+  font-weight: 800; }
+
+.add-course-subtitle { 
+  font-size: 13px; 
+  color: var(--text-muted); }
+
+/* =========================================
+   6. الفوتر والتجاوب مع الشاشات
+   ========================================= */
+.site-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1120px) and (min-width: 601px) {
+  /* شلنا .sidebar { order: 2; } لأنه بالـ HTML أصلاً .sidebar جاي قبل .main-content، فرح يضل فوق تلقائياً! */
+  .dashboard-layout { grid-template-columns: 1fr; }
+  .stats-grid, .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; padding: 14px 20px; }
+  .search-form { order: 3; max-width: 100%; flex-basis: 100%; }
+  .dashboard-layout { padding: 20px; }
+  .resume-banner { flex-direction: column; align-items: flex-start; }
+  .stats-grid, .courses-grid { grid-template-columns: 1fr; }
+  .project-card { grid-column: span 1; grid-row: span 1; }
+  .site-footer { flex-direction: column; gap: 6px; text-align: center; }
+}
