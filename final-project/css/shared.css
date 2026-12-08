@@ -1,0 +1,172 @@
+:root {
+    /* =============== color =========== */
+    --website-color: #f5f7fb;
+    --card-surface: #ffffff;
+    --main-text: #172b44;
+    --secondary-text: #526477;
+    --main-color: #0f766e;
+    --hover-color: #115e59;
+    --light-green-bg: #e1f3ef;
+    --border-color: #d7e0ea;
+    --warm-color: #f59e0b;
+    --dark-sections: #172b44;
+    /* ============= radius =============   */
+    --card-radius: 16px;
+    --button-radius: 10px;
+    --badge-radius: 999px;
+    /* ================== shadow ========== */
+    --shadow: 0 8px 24px rgba(23, 43, 68, 0.08);
+    /* =========== gap, padding, margin =============*/
+    --gap: 24px;
+    --mobile-gap: 16px;
+    --padding: 24px;
+    --margin: 24px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--secondary-text);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+*:focus-visible {
+    outline: 3px solid var(--warm-color);
+    outline-offset: 2px;
+}
+
+.container {
+    width: min(1120px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+body {
+    font-family: tahoma, arial, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    background-color: var(--website-color);
+    color: var(--main-color);
+    direction: rtl;
+    margin: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-surface);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--padding);
+}
+
+
+.madar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.project-name {
+    display: block;
+    color: var(--dark-sections);
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.madar-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--main-color);
+    color: var(--card-surface);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+/* =============== الصفحات =============== */
+
+.link-container {
+    display: flex;
+    gap: var(--gap);
+    flex-wrap: wrap;
+}
+
+.link-container a[aria-current="page"] {
+    background-color: var(--light-green-bg);
+    color: var(--main-color);
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--button-radius);
+}
+
+/* =============== الأزرار =============== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--button-radius);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+    color: var(--card-surface);
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-color);
+    border-color: var(--hover-color);
+}
+
+.btn-secondary {
+    background-color: var(--card-surface);
+    border-color: var(--border-color);
+    color: var(--main-text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--main-text);
+    color: var(--main-text);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--warm-color);
+    outline-offset: 4px;
+}
+
+/* =============== البطاقات =============== */
+.card {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    padding: 24px;
+}
+
+@media (max-width: 639px) {
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .link-container {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}

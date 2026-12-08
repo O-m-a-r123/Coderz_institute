@@ -1,0 +1,413 @@
+/* =============== المقدمة (Hero) =============== */
+.hero {
+    padding-block: 48px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+    }
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.hero-tag,
+.section-kicker {
+    display: inline-block;
+    background-color: var(--light-green-bg);
+    color: var(--main-color);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--badge-radius);
+}
+
+.section-kicker {
+    background-color: transparent;
+    padding: 0;
+}
+
+.hero-content h1 {
+    margin: 0;
+    font-size: clamp(32px, 4.5vw, 48px);
+    line-height: 1.25;
+    color: var(--main-text);
+}
+
+.accent-dot {
+    color: var(--main-color);
+}
+
+.hero-content p {
+    margin: 0;
+    color: var(--secondary-text);
+    max-width: 52ch;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 8px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.stat-item strong {
+    font-size: 24px;
+    color: var(--main-text);
+}
+
+.stat-item span {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+/* =============== اللوحة الداكنة (Hero Panel) =============== */
+.hero-panel {
+    position: relative;
+    background-color: var(--dark-sections);
+    color: var(--card-surface);
+    border-radius: 20px;
+    padding: 32px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow);
+}
+
+.panel-badge {
+    position: absolute;
+    top: -14px;
+    inset-inline-end: 24px;
+    background-color: var(--warm-color);
+    color: var(--main-text);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: var(--badge-radius);
+}
+
+.panel-meta {
+    display: flex;
+    justify-content: sp60e-between;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.panel-pills {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 60%;
+}
+
+.panel-pills li {
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--card-surface);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.panel-pills li.is-active {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}
+
+.hero-panel h2 {
+    margin: 0;
+    font-size: 26px;
+    color: var(--card-surface);
+}
+
+.hero-panel > p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.panel-note {
+    background-color: var(--card-surface);
+    color: var(--main-text);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.panel-note strong {
+    display: block;
+    font-size: 14px;
+}
+
+.panel-note p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--main-color);
+    flex-shrink: 0;
+}
+
+/* =============== الدورات المختارة =============== */
+.featured-courses,
+.skills-section {
+    padding-block: 44px;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.section-header {
+    margin-bottom: 24px;
+}
+
+.section-header-row h2,
+.section-header h2 {
+    margin: 4px 0;
+    font-size: 32px;
+    color: var(--main-text);
+}
+
+.section-header-row p,
+.section-header p {
+    margin: 0;
+    color: var(--secondary-text);
+}
+
+.section-link {
+    color: var(--main-color);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+}
+
+@media (min-width: 768px) {
+    .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.course-banner {
+    background-color: var(--light-green-bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.course-badge {
+    background-color: var(--card-surface);
+    color: var(--main-color);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--badge-radius);
+}
+
+.course-code {
+    color: var(--main-color);
+    font-weight: 800;
+    font-size: 30px;
+}
+
+.course-card h3 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--main-text);
+}
+
+.course-card p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--secondary-text);
+    font-size: 13px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+.course-btn {
+    width: 100%;
+}
+
+/* =============== الأدوات وشريط الدعوة =============== */
+.skills-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    padding-block: 36px;
+}
+
+.skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.skill-pill {
+    background-color: var(--light-green-bg);
+    color: var(--main-color);
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.skill-pill.is-active {
+    background-color: var(--dark-sections);
+    color: var(--card-surface);
+}
+
+.cta-banner {
+    margin-top: 28px;
+    background-color: var(--light-green-bg);
+    border-radius: var(--card-radius);
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.cta-banner h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--main-text);
+}
+
+.cta-banner p {
+    margin: 0;
+    color: var(--secondary-text);
+}
+
+/* =============== التذييل (Footer) =============== */
+.site-footer {
+    background-color: var(--dark-sections);
+    color: var(--card-surface);
+    padding-block: 44px 28px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1.6fr 1fr 1fr;
+    }
+}
+
+
+.footer-title {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.footer-brand p,
+.footer-sub {
+    margin: 0 0 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-col h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--card-surface);
+}
+
+.footer-col a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+}
+
+.footer-col a:hover {
+    color: var(--card-surface);
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.68);
+}
