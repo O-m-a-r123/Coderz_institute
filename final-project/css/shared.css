@@ -136,7 +136,8 @@ body {
 .btn-secondary {
     background-color: var(--card-surface);
     border-color: var(--border-color);
-    color: var(--main-text);
+    color: var(--main-color);
+    border-radius: var(--badge-radius);
 }
 
 .btn-secondary:hover {

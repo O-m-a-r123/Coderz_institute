@@ -250,6 +250,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: 100px;
 }
 
 .course-badge {
@@ -264,7 +265,7 @@
 .course-code {
     color: var(--main-color);
     font-weight: 800;
-    font-size: 30px;
+    font-size: 26px;
 }
 
 .course-card h3 {
