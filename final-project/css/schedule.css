@@ -1,0 +1,229 @@
+/* =============== مقدمة صفحة البرنامج =============== */
+.schedule-hero {
+    padding-block: 44px 24px;
+}
+
+.schedule-hero h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height: 1.25;
+    color: var(--main-text);
+}
+
+.schedule-hero p {
+    margin: 0;
+    color: var(--secondary-text);
+}
+
+/* =============== البطاقة الجانبية واللقاءات القادمة =============== */
+.schedule-main {
+    padding-block: 8px 40px;
+}
+
+.schedule-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.reminder-label {
+    display: block;
+    font-size: 12px;
+    color: var(--main-color);
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.reminder-card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: var(--main-text);
+}
+
+.reminder-card > p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--secondary-text);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.reminder-btn {
+    width: 100%;
+    text-align: center;
+}
+
+.reminder-note {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--secondary-text);
+}
+
+.reminder-note a {
+    color: var(--main-color);
+    font-weight: 700;
+}
+
+.upcoming-card {
+    padding: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 420px;
+}
+
+.upcoming-header {
+    background-color: rgb(0, 0, 68);
+    color: var(--card-surface);
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.upcoming-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.sessions-pill {
+    background-color: var(--light-green-bg);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--badge-radius);
+    color: var(--main-color);
+    font-weight: 700;
+}
+
+.session-row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.session-row:last-child {
+    border-bottom: none;
+}
+
+.session-day {
+    display: block;
+    font-size: 12px;
+    color: var(--main-color);
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.session-hour {
+    font-size: 18px;
+    color: var(--main-color);
+}
+
+.mini-tag {
+    display: inline-block;
+    background-color: var(--light-green-bg);
+    color: var(--main-color);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--badge-radius);
+    margin-bottom: 6px;
+}
+
+.session-info h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--main-text);
+}
+
+.session-info p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.session-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--main-color);
+}
+
+.upcoming-card::-webkit-scrollbar{
+    display: none;
+}
+
+/* =============== جدول الأسبوع في نظرة =============== */
+.overview-section {
+    padding-block: 12px 48px;
+}
+
+.overview-section h2 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    color: var(--main-text);
+}
+
+.overview-sub {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background-color: var(--card-surface);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.schedule-table caption {
+    text-align: start;
+    padding: 12px 18px;
+    font-size: 13px;
+    color: var(--secondary-text);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 13px 18px;
+    text-align: start;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.schedule-table thead th {
+    background-color: var(--light-green-bg);
+    color: var(--main-color);
+    font-weight: 700;
+}
+
+.schedule-table tbody{
+    color: var(--main-text);
+}
+
+.schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.special-btn{
+    color: var(--main-text);
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+    .schedule-layout {
+        grid-template-columns: 2.5fr 0.7fr;
+        gap: 28px;
+    }
+}
