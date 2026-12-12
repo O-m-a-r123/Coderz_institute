@@ -231,11 +231,7 @@
     gap: var(--gap);
 }
 
-@media (min-width: 768px) {
-    .courses-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
+
 
 .course-card {
     display: flex;
@@ -347,68 +343,15 @@
     color: var(--secondary-text);
 }
 
-/* =============== التذييل (Footer) =============== */
-.site-footer {
-    background-color: var(--dark-sections);
-    color: var(--card-surface);
-    padding-block: 44px 28px;
-}
-
-.footer-top {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
 
 @media (min-width: 768px) {
     .footer-top {
         grid-template-columns: 1.6fr 1fr 1fr;
     }
+    
 }
-
-
-.footer-title {
-    display: block;
-    font-size: 24px;
-    margin-bottom: 8px;
-}
-
-.footer-brand p,
-.footer-sub {
-    margin: 0 0 8px;
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 14px;
-}
-
-.footer-col {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.footer-col h4 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    color: var(--card-surface);
-}
-
-.footer-col a {
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 14px;
-}
-
-.footer-col a:hover {
-    color: var(--card-surface);
-}
-
-.footer-bottom {
-    padding-top: 20px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.68);
+@media (min-width: 768px) {
+    .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }

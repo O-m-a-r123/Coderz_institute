@@ -1,0 +1,209 @@
+/* =============== مقدمة وبطاقات التواصل =============== */
+.contact-hero {
+    padding-block: 44px 28px;
+}
+
+.contact-hero h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height: 1.25;
+    color: var(--main-text);
+}
+
+.contact-hero>.container>p {
+    margin: 0 0 28px;
+    color: var(--secondary-text);
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 24px;
+}
+
+.contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--website-color);
+    color: var(--main-color);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.contact-card h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--main-text);
+}
+
+.contact-card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.contact-value {
+    align-self: flex-end;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--main-color);
+}
+
+/* =============== الأسئلة المتكررة والملاحظات =============== */
+.faq-section {
+    padding-block: 12px 52px;
+}
+
+.faq-section h2 {
+    margin: 8px 0 22px;
+    font-size: 26px;
+    color: var(--main-text);
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+
+.faq-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--main-text);
+}
+
+.faq-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.notice-stack {
+    position: relative;
+    margin-top: 28px;
+    max-width: 424px;
+    width: 100%;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    direction: rtl;
+}
+
+.demo-notice {
+    position: relative;
+    grid-area: 1/1;
+    width: calc(100% - 22px);
+    max-height: 140px;
+    box-sizing: border-box;
+    z-index: 2;
+    padding: 24px;
+    margin: 0;
+    transform: translateX(22px);
+}
+
+.notice-tag {
+    display: inline-block;
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: var(--badge-radius);
+    margin-bottom: 8px;
+}
+
+.demo-notice h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--main-text);
+}
+
+.demo-notice p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.reminder-strip {
+    position: relative;
+    grid-area: 1/1;
+    margin-top: 22px;
+    inset-inline: 0;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 174px;
+    z-index: 1;
+    padding: 120px 24px 16px;
+    background-color: var(--light-green-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    transform: translateX(22px, 0);
+}
+
+.strip-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--main-text);
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.reminder-strip p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--main-text);
+}
+
+.cta-banner {
+    margin-top: 28px;
+    background-color: var(--light-green-bg);
+    border-radius: var(--card-radius);
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.cta-banner h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--main-text);
+}
+
+.cta-banner p {
+    margin: 0;
+    color: var(--secondary-text);
+}
+
+.contact-cta {
+    margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+    .contact-methods {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .faq-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

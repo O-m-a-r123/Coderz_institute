@@ -88,6 +88,16 @@ body {
     place-items: center;
 }
 
+.course-banner {
+    background-color: var(--light-green-bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100px;
+}
+
 /* =============== الصفحات =============== */
 
 .link-container {
@@ -137,7 +147,7 @@ body {
     background-color: var(--card-surface);
     border-color: var(--border-color);
     color: var(--main-color);
-    border-radius: var(--badge-radius);
+    border-radius: var(--button-radius);
 }
 
 .btn-secondary:hover {
@@ -158,6 +168,198 @@ body {
     padding: 24px;
 }
 
+/* =============== widgets =============== */
+.built-card h2,
+.syllabus-section h2,
+.preview-outer h2,
+.resources-section h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: var(--main-text);
+}
+
+.preview-outer > p {
+    margin: 0 0 14px;
+    color: var(--secondary-text);
+    font-size: 15px;
+}
+.preview-section{
+    padding-block: 12px 44px;
+}
+
+.course-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.course-level-badge,
+.mini-badge {
+    display: inline-block;
+    background-color:var(--light-green-bg);
+    color: var(--main-color);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--badge-radius);
+}
+
+.preview-inner {
+    margin-top: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    background-color: var(--website-color);
+}
+
+.preview-inner h3 {
+    margin: 8px 0 4px;
+    font-size: 20px;
+    color: var(--main-text);
+}
+
+.preview-inner > p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.link-playground {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.link-playground h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--main-text);
+}
+
+.link-playground p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.playground-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.playground-pills a {
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    background-color: var(--card-surface);
+    color: var(--main-text);
+}
+
+
+/* /*============= iframe ===============*/
+iframe{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border: none;
+    height: 360px;
+}
+
+.frame-2{
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    height: 175px;
+}
+
+/* =============== التذييل (Footer) =============== */
+.site-footer {
+    background-color: var(--dark-sections);
+    color: var(--card-surface);
+    padding-block: 44px 28px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+
+
+
+.footer-title {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.footer-brand p,
+.footer-sub {
+    margin: 0 0 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-col h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--card-surface);
+}
+
+.footer-col a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+}
+
+.footer-col a:hover {
+    color: var(--card-surface);
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/*==============help button================= */
+.floating-help {
+    position: fixed;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: var(--main-color);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 100%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
 @media (max-width: 639px) {
     .container {
         width: calc(100% - 32px);
@@ -170,4 +372,15 @@ body {
     .card {
         padding: 20px;
     }
+
+        .footer-top {
+        grid-template-columns: 1.6fr 1fr 1fr;
+    }
+}
+
+@media (min-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1.6fr 1fr 1fr;
+    }
+    
 }

@@ -12,17 +12,6 @@
     margin-bottom: 14px;
 }
 
-.course-level-badge,
-.mini-badge {
-    display: inline-block;
-    background-color:var(--light-green-bg);
-    color: var(--main-color);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: var(--badge-radius);
-}
-
 .special-badge{
     background-color: #ffd6b9;
     color:rgb(66, 26, 0);
@@ -44,15 +33,6 @@
 .course-main {
     padding-block: 12px 40px;
 }
-
-.course-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-    align-items: start;
-}
-
-
 
 .course-sidebar {
     display: flex;
@@ -129,17 +109,8 @@
     gap: 28px;
 }
 
-.built-card h2,
-.syllabus-section h2,
-.preview-outer h2,
-.resources-section h2 {
-    margin: 0 0 8px;
-    font-size: 24px;
-    color: var(--main-text);
-}
 
-.built-card > p,
-.preview-outer > p {
+.built-card > p{
     margin: 0 0 14px;
     color: var(--secondary-text);
     font-size: 15px;
@@ -189,63 +160,8 @@
 }
 
 /* =============== المعاينة والمصادر =============== */
-.preview-section,
 .resources-section {
     padding-block: 12px 44px;
-}
-
-.preview-inner {
-    margin-top: 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 20px;
-    background-color: var(--website-color);
-}
-
-.preview-inner h3 {
-    margin: 8px 0 4px;
-    font-size: 20px;
-    color: var(--main-text);
-}
-
-.preview-inner > p {
-    margin: 0 0 14px;
-    font-size: 14px;
-    color: var(--secondary-text);
-}
-
-.link-playground {
-    background-color: var(--card-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.link-playground h4 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    color: var(--main-text);
-}
-
-.link-playground p {
-    margin: 0 0 12px;
-    font-size: 13px;
-    color: var(--secondary-text);
-}
-
-.playground-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.playground-pills a {
-    font-size: 12px;
-    padding: 5px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--button-radius);
-    background-color: var(--card-surface);
-    color: var(--main-text);
 }
 
 .resources-row {
@@ -254,6 +170,21 @@
     gap: 12px;
     margin-top: 14px;
 }
+
+
+
+
+/* ============= iframe =============== */
+/* iframe{
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: none;
+    min-height: 330px;
+} */
+
+
+
 @media (min-width: 900px) {
     .course-layout {
         grid-template-columns: 2.1fr 0.9fr;

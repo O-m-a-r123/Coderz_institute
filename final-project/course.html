@@ -7,7 +7,6 @@
     <title>تفاصيل الدورة</title>
     <link rel="stylesheet" href="css/shared.css">
     <link rel="stylesheet" href="css/course.css">
-    <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
@@ -17,16 +16,16 @@
                 <span class="madar-avatar">م</span>
             </div>
             <div class="madar-container">
-                <a href="index.html" class="project-name">مدار</a>
+                <a href="index.html" class="project-name" target="_self">مدار</a>
                 <span>مساحة لتوسيع مهاراتك</span>
             </div>
         </div>
         <nav class="link-container">
-            <a href="index.html">الرئيسية</a>
-            <a href="courses.html">الدورات</a>
-            <a href="course.html" aria-current="page">تفاصيل الدورة</a>
-            <a href="schedule.html">البرنامج</a>
-            <a href="contact.html">تواصل معنا</a>
+            <a href="index.html" target="_self">الرئيسية</a>
+            <a href="courses.html" target="_self">الدورات</a>
+            <a href="course.html" aria-current="page" target="_self">تفاصيل الدورة</a>
+            <a href="schedule.html" target="_self">البرنامج</a>
+            <a href="contact.html" target="_self">تواصل معنا</a>
         </nav>
     </header>
 
@@ -34,58 +33,25 @@
         <section class="course-hero">
             <div class="container">
                 <nav class="breadcrumb" aria-label="مسار التنقل">
-                    <a href="index.html">الرئيسية</a>
+                    <a href="index.html" target="_self">الرئيسية</a>
                     <span>/</span>
-                    <a href="courses.html">الدورات</a>
+                    <a href="courses.html" target="_self">الدورات</a>
                     <span>/</span>
                     <span>أساسيات تطوير الويب</span>
                 </nav>
-
                 <span class="course-level-badge">المسار الأساسي</span>
                 <h1>أساسيات تطوير الويب</h1>
                 <p>تعلّم كيف تبني موقعًا واضحًا ومتجاوبًا، من هيكل الصفحة إلى آخر تفصيل.</p>
             </div>
         </section>
-
         <section class="course-main">
             <div class="container course-layout">
-                <!-- <aside class="card course-sidebar">
-                    <div class="price-head">
-                        <span class="mini-badge">تعلّم بالتطبيق</span>
-                        <div class="price-box">
-                            <strong>60</strong>
-                            <span>دينار</span>
-                        </div>
-                        <p>دورة تدريبية افتراضية</p>
-                    </div>
-
-                    <dl class="course-specs">
-                        <div>
-                            <dt>المدة</dt>
-                            <dd>6 أسابيع</dd>
-                        </div>
-                        <div>
-                            <dt>اللقاءات</dt>
-                            <dd>12 لقاء</dd>
-                        </div>
-                        <div>
-                            <dt>المستوى</dt>
-                            <dd>مبتدئ</dd>
-                        </div>
-                    </dl>
-
-                    <div class="sidebar-actions">
-                        <a class="btn btn-primary" href="schedule.html">شاهد المواعيد</a>
-                        <a class="btn btn-secondary" href="assets/guide.pdf" download>تحميل دليل الدورة</a>
-                    </div>
-
-                    <a class="sidebar-jump" href="#syllabus">انتقل إلى خطة التعلّم ←</a>
-                </aside> -->
 
                 <div class="course-body">
                     <article class="card built-card">
                         <h2>ما الذي ستبنيه؟</h2>
-                        <p>صفحات منظّمة، بطاقات مرنة، وتنقلات تعمل بين أجزاء الموقع. ستتعلّم اتخاذ قرارات واضحة واختبارها
+                        <p>صفحات منظّمة، بطاقات مرنة، وتنقلات تعمل بين أجزاء الموقع. ستتعلّم اتخاذ قرارات واضحة
+                            واختبارها
                             بدل الاكتفاء بالشكل الأول.</p>
                         <ul class="built-list">
                             <li>كتابة محتوى HTML واضح ومنظّم.</li>
@@ -148,7 +114,7 @@
                     </section>
                 </div>
 
-                                <aside class="card course-sidebar">
+                <aside class="card course-sidebar">
                     <div class="price-head">
                         <span class="mini-badge special-badge">تعلّم بالتطبيق</span>
                         <div class="price-box">
@@ -174,36 +140,27 @@
                     </dl>
 
                     <div class="sidebar-actions">
-                        <a class="btn btn-primary" href="schedule.html">شاهد المواعيد</a>
+                        <a class="btn btn-primary" href="schedule.html" target="_self">شاهد المواعيد</a>
                         <a class="btn btn-secondary" href="assets/guide.pdf" download>تحميل دليل الدورة</a>
                     </div>
 
                     <a class="sidebar-jump" href="#syllabus">انتقل إلى خطة التعلّم ←</a>
                 </aside>
-                
+
             </div>
         </section>
 
         <section class="preview-section">
-            <div class="container">
+            <div class="container course-layout">
                 <div class="card preview-outer">
                     <h2>معاينة مساحة التعلّم</h2>
                     <p>جرّب الروابط داخل المعاينة، ولاحظ أين تفتح الصفحة.</p>
-
                     <div class="preview-inner">
-                        <span class="mini-badge">مساحة تفاعلية</span>
-                        <h3>من درس إلى تجربة</h3>
-                        <p>افتح إحدى الوجهات من بطاقة الدرس.</p>
-
-                        <div class="link-playground">
-                            <h4>جرّب وجهة الرابط</h4>
-                            <p>نفس الموقع، ومستويات مختلفة للفتح.</p>
-                            <div class="playground-pills">
-                                <a href="#syllabus">داخل الإطار</a>
-                                <a href="courses.html">داخل المعاينة</a>
-                                <a href="schedule.html">في الصفحة كاملة</a>
+                        <iframe src="widgets-preview.html">
+                            <div>
+                                <iframe src="widgets-session-card.html"></iframe>
                             </div>
-                        </div>
+                        </iframe>
                     </div>
                 </div>
             </div>
@@ -219,7 +176,7 @@
             </div>
         </section>
     </main>
-            <footer class="site-footer">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
@@ -237,8 +194,8 @@
 
                 <div class="footer-col">
                     <h4>روابط مفيدة</h4>
-                    <a href="course.html">تحميل دليل الدورة</a>
-                    <a href="schedule.html">الأسئلة المتكررة</a>
+                    <a href="assets/guide.pdf" download="guide.pdf">تحميل دليل الدورة</a>
+                    <a href="contact.html#Asked-Questions">الأسئلة المتكررة</a>
                     <a href="contact.html">تواصل معنا</a>
                 </div>
             </div>
@@ -249,6 +206,7 @@
             </div>
         </div>
     </footer>
+    <a href="contact.html" class="floating-help" aria-label="؟">؟</a>
 </body>
 
 </html>
